@@ -14,6 +14,10 @@ executes the engagement step by step — while the **operator approves every sen
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Use](https://img.shields.io/badge/use-authorized%20testing%20only-red)
 
+<br/>
+
+<img src="assets/architecture.png" alt="RedOps Copilot architecture" width="900"/>
+
 </div>
 
 ---
@@ -51,32 +55,9 @@ a general coding agent into a disciplined red-team operator that:
 
 ## Architecture
 
-```
-            ┌──────────────┐   goals / approvals   ┌─────────────────────┐
-            │   OPERATOR   │ ───────────────────▶  │     CLAUDE AGENT    │
-            │ sets scope,  │                        │  (Claude Code)      │
-            │ approves     │ ◀───────────────────   │  reasoning core     │
-            │ sensitive    │   findings / asks       └──────────┬──────────┘
-            │ actions      │                                    │ loads
-            └──────────────┘                                    ▼
-                                            ┌───────────────────────────────────┐
-                                            │        RedOps Skills (00–09)        │
-                                            │  methodology + checklists + gates   │
-                                            └───────────────┬─────────────────────┘
-                                                            │ queries
-                                                            ▼
-                                            ┌───────────────────────────────────┐
-                                            │   Methodology RAG (htb-methodology  │
-                                            │   MCP) — 2,100+ technique cards     │
-                                            └───────────────┬─────────────────────┘
-                                                            │ executes
-                                                            ▼
-                                            ┌───────────────────────────────────┐
-                                            │        Authorized target(s)         │
-                                            └───────────────────────────────────┘
-                                                    │ results feed back
-                                                    └──▶ next phase
-```
+<div align="center">
+<img src="assets/architecture.png" alt="RedOps Copilot architecture" width="960"/>
+</div>
 
 See [`docs/architecture.md`](docs/architecture.md) for the full description, and
 [`docs/human-in-the-loop.md`](docs/human-in-the-loop.md) for the safety model.
@@ -109,7 +90,18 @@ Full reference: [`docs/skills-reference.md`](docs/skills-reference.md).
 
 ### 1. Install the Skills
 
-Copy the skill folders into your personal Claude Code skills directory:
+**Quick (one command):**
+
+```powershell
+# Windows (PowerShell)
+.\install.ps1
+```
+```bash
+# Linux / macOS
+bash install.sh
+```
+
+**Or manually** — copy the skill folders into your personal Claude Code skills directory:
 
 ```bash
 # Linux / macOS
