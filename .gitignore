@@ -1,0 +1,28 @@
+# Engagement data — NEVER commit real engagement notes, creds, loot, or scans
+engagements/
+engagement-notes.md
+*.ccache
+*.kirbi
+*.ntds
+*.dit
+*.secrets
+loot/
+*_key
+*.pem
+id_rsa*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
